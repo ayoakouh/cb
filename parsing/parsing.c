@@ -6,7 +6,7 @@
 /*   By: ayoakouh <ayoakouh@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/18 17:56:36 by ayoakouh          #+#    #+#             */
-/*   Updated: 2025/11/23 11:31:32 by ayoakouh         ###   ########.fr       */
+/*   Updated: 2025/11/24 12:24:51 by ayoakouh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -672,7 +672,7 @@ void animation_loop(void *param)
 
     update_animation(mlx->sprit);
     // if(mlx->sprit->current_frame != 0)
-    //     mlx_delete_image(mlx->mlx_ptr, mlx->sprit->images[mlx->sprit->current_frame]);
+    mlx_delete_image(mlx->mlx_ptr, mlx->sprit->images[mlx->sprit->current_frame]);
 
     
     mlx_image_to_window(mlx->mlx_ptr,
@@ -703,14 +703,13 @@ int main(int argc, char *argv[])
     t_player player;
     char helper;
     t_sprite    *sprit;
-    puts("kkkkkkkkkkkkkkkkk");
+
     mlx_utils = malloc(sizeof(t_mlx_helper));
     // player = malloc(sizeof(t_player));
     mlx_utils->player = &player;
     mlx_utils->mlx_ptr = mlx_init(SCREEN_WIDTH, SCREEN_HEIGHT, "ayoub", true);
-
     if (!mlx_utils->mlx_ptr)
-        return (puts("11111111111111111111"), 1);
+        return (1);
     mlx_utils->mini_map_img = mlx_new_image(mlx_utils->mlx_ptr, 250, 250);
     mlx_utils->img = mlx_new_image(mlx_utils->mlx_ptr, SCREEN_WIDTH, SCREEN_HEIGHT);
     mlx_utils->tail = 32;
